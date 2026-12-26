@@ -464,3 +464,13 @@ for (const path of ["/", "/components.html"]) {
     }
   });
 }
+
+test("a scroll that jumps past sections still reveals them", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForSelector("[data-reveal=armed]", { state: "attached" });
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+  );
+  await expect(page.locator("[data-reveal=armed]")).toHaveCount(0);
+  await expect(page.locator("[data-word]:not([data-active])")).toHaveCount(0);
+});

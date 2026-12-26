@@ -5,6 +5,12 @@ import { benefits, faq, installCommand, riskReversal, steps, tagline } from "./l
 const reducedMotion = () =>
   typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/**
+ * Extends the observed area far above the viewport. Without it, a scroll that jumps past an element between
+ * two frames (End key, anchor link, slow machine) never reports an intersection and leaves it hidden.
+ */
+const PASSED_MARGIN = "100000px";
+
 /** Rises and fades in once when it enters the viewport. Content stays visible without JavaScript. */
 export function Reveal({
   as: Tag = "div",
@@ -31,7 +37,7 @@ export function Reveal({
         setState("shown");
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: `${PASSED_MARGIN} 0px -10% 0px` },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -119,7 +125,7 @@ export function TaglineReveal() {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -40% 0px", threshold: 0 },
+      { rootMargin: `${PASSED_MARGIN} 0px -40% 0px`, threshold: 0 },
     );
     for (const word of words) observer.observe(word);
     return () => observer.disconnect();
