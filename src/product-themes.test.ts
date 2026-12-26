@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-/** Contrast checks for the BoligData, Tredjekort and Orbit themes, mirroring caffeine-theme.test.ts. */
+/** Contrast checks for the BoligData, Tredjekort, Orbit, Exclusive and Sleep themes, mirroring caffeine-theme.test.ts. */
 const base = readFileSync("styles/tokens.css", "utf8");
 const declarations = (text: string) =>
   Object.fromEntries(
@@ -93,6 +93,18 @@ const specs: ThemeSpec[] = [
       dark: ["brand-navy", "brand-royal"],
     },
     inkFields: { light: ["brand-gold", "brand-cream"], dark: ["brand-gold", "brand-cream"] },
+    marks: [],
+  },
+  {
+    name: "sleep",
+    fields: {
+      light: ["brand-midnight", "brand-night", "brand-dusk"],
+      dark: ["brand-midnight", "brand-night", "brand-dusk"],
+    },
+    inkFields: {
+      light: ["brand-sleep", "brand-dawn", "brand-dawn-soft", "brand-morning"],
+      dark: ["brand-sleep", "brand-dawn", "brand-dawn-soft", "brand-morning"],
+    },
     marks: [],
   },
 ];
@@ -221,4 +233,16 @@ describe("exclusive gradients", () => {
       for (const stop of hexStops("--fds-gradient-fill", block))
         expect(contrast(stop, track), `${stop} on ${track}`).toBeGreaterThanOrEqual(3);
   });
+});
+
+/** Sleep's night gradient carries hero text, so each stop must keep the paired brand text readable. */
+it("sleep night gradient keeps its paired text readable on every stop", () => {
+  const tokens = declarations(
+    readFileSync("styles/themes/sleep.css", "utf8").split(":root:where(")[0],
+  );
+  const stops = tokens["--fds-brand-gradient-night"].match(/#[0-9a-f]{6}\b/gi) ?? [];
+  expect(stops).toHaveLength(3);
+  for (const stop of stops)
+    for (const text of ["--fds-brand-foreground", "--fds-brand-muted"])
+      expect(contrast(tokens[text], stop), `${text} on ${stop}`).toBeGreaterThanOrEqual(4.5);
 });

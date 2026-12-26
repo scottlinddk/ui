@@ -1,0 +1,133 @@
+@layer fds {
+  /*
+   * Sleep: the night-to-dawn look of a dark-only sleep log app. Dark ("Nat") is the source palette:
+   * deep petrol surfaces, cream ink, coral dawn actions and a muted sleep blue. Light ("Morgen") is the
+   * default, as in every theme here, and is derived from the app's peach advice section because the app itself
+   * is dark only. Add data-fds-mode="dark" for the app's look. Import after styles.css.
+   *
+   * The app defines no status colours and only two data colours (sleep and dawn), so success, warn, danger and
+   * the remaining chart-* are additions chosen to meet WCAG AA contrast on these surfaces.
+   */
+  :root,
+  [data-fds-theme="sleep"] {
+    color-scheme: light;
+    --fds-panel-background-image: none;
+    --fds-panel-grain-content: none;
+    --fds-background: #fbf1e6;
+    --fds-foreground: #1c2f34;
+    --fds-muted: #4c6167;
+    --fds-muted-strong: #33484e;
+    --fds-line: #e3cdbf;
+    --fds-line-soft: #efdfd3;
+    --fds-panel: #fffaf5;
+    --fds-panel-raised: #fff;
+    --fds-panel-soft: #fdf6ee;
+    --fds-accent: #8b2f18;
+    --fds-accent-strong: #6f2411;
+    --fds-on-accent: #fff;
+    --fds-focus-ring: #8b2f18;
+    --fds-success: #1c6844;
+    --fds-warn: #805000;
+    --fds-danger: #ad1444;
+    --fds-on-danger: #fff;
+    --fds-on-success: #fff;
+    --fds-chart-1: #37737f;
+    --fds-chart-2: #c4532f;
+    --fds-chart-3: #1c6844;
+    --fds-chart-4: #75508f;
+    --fds-chart-5: #8f6500;
+    --fds-chart-6: #ad1444;
+    --fds-chart-grid: #75858a;
+    /* 12px controls and 22px cards, as in the app. */
+    --fds-radius-sm: 0.5rem;
+    --fds-radius-md: 0.75rem;
+    --fds-radius-lg: 1.375rem;
+    --fds-font-sans:
+      "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* Rounded display voice for headings and clock times; components do not use it, apps opt in. */
+    --fds-font-display: "Fredoka", "Nunito Sans", system-ui, sans-serif;
+    --fds-shadow-card: none;
+    --fds-shadow-popover: 0 2px 4px rgb(28 47 52 / 0.08), 0 14px 32px rgb(28 47 52 / 0.14);
+    --fds-shadow-dialog: 0 24px 64px rgb(28 47 52 / 0.24);
+    --fds-overlay: rgb(8 26 32 / 0.5);
+    /*
+     * Brand fields are decorative and the same in both modes. Use --fds-brand-foreground / --fds-brand-muted on
+     * midnight, night and dusk, and --fds-brand-ink on sleep, dawn, dawn-soft and morning.
+     */
+    --fds-brand-midnight: #081a20;
+    --fds-brand-night: #12282e;
+    --fds-brand-dusk: #2f5560;
+    --fds-brand-sleep: #6ba5b1;
+    --fds-brand-dawn: #ffa58c;
+    --fds-brand-dawn-soft: #ffbea9;
+    --fds-brand-morning: #f7ddcf;
+    --fds-brand-ink: #1c2f34;
+    --fds-brand-foreground: #fbf1e6;
+    --fds-brand-muted: #bdd2d5;
+    /* Night sky for heroes. Text is safe on every stop. */
+    --fds-brand-gradient-night: linear-gradient(100deg, #081a20 0%, #123039 55%, #2f5560 100%);
+    /*
+     * Stars and the rising sun, layered over the night gradient. The sun fills the bottom right corner
+     * (160px radius): keep text out of it.
+     */
+    --fds-brand-sky:
+      radial-gradient(circle at 12% 14%, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle at 34% 7%, #fff 0 1.3px, transparent 2px),
+      radial-gradient(circle at 57% 12%, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle at 46% 48%, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 8% 55%, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px),
+      radial-gradient(
+        circle at 100% 108%,
+        #ffa58c 0 60px,
+        rgb(255 165 140 / 0.33) 61px 105px,
+        rgb(255 165 140 / 0.13) 106px 160px,
+        transparent 161px
+      ),
+      var(--fds-brand-gradient-night);
+    /* Striped fill for an estimated interval, as opposed to a measured one. */
+    --fds-brand-stripe-dawn: repeating-linear-gradient(115deg, #ffa58c 0 7px, #ffbea9 7px 14px);
+  }
+
+  :root:where([data-fds-mode="dark"]),
+  [data-fds-theme="sleep"][data-fds-mode="dark"] {
+    color-scheme: dark;
+    --fds-background: #12282e;
+    --fds-foreground: #fbf1e6;
+    --fds-muted: #bdd2d5;
+    --fds-muted-strong: #dce6e3;
+    --fds-line: #3d6670;
+    --fds-line-soft: #2a4c55;
+    --fds-panel: #1b3a42;
+    --fds-panel-raised: #1f414a;
+    /* Controls are cut out of the panel in the page colour, as in the app. */
+    --fds-panel-soft: #12282e;
+    --fds-accent: #ffa58c;
+    --fds-accent-strong: #ffbea9;
+    --fds-on-accent: #2b120c;
+    --fds-focus-ring: #ffa58c;
+    --fds-success: #86ddb0;
+    --fds-warn: #f5c66b;
+    --fds-danger: #ffa3bd;
+    --fds-on-danger: #2b0c17;
+    --fds-on-success: #0b2419;
+    --fds-chart-1: #6ba5b1;
+    --fds-chart-2: #ffa58c;
+    --fds-chart-3: #86ddb0;
+    --fds-chart-4: #c9aee6;
+    --fds-chart-5: #f5c66b;
+    --fds-chart-6: #ffa3bd;
+    --fds-chart-grid: #86a3a9;
+    --fds-shadow-popover: 0 12px 32px rgb(0 0 0 / 0.45);
+    --fds-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.55);
+    --fds-overlay: rgb(4 14 18 / 0.7);
+  }
+
+  /*
+   * Component shapes. Surfaces separate by colour rather than by a hard edge, so panels take the soft line.
+   * Applies wherever this theme is imported, or inside [data-fds-theme="sleep"].
+   */
+  :is(:root, [data-fds-theme="sleep"]) .fds-panel {
+    border-color: var(--fds-line-soft);
+    box-shadow: var(--fds-shadow-card);
+  }
+}

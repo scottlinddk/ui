@@ -7,6 +7,7 @@ import investor from "../styles/themes/investor.css?url";
 import nuance from "../styles/themes/nuance.css?url";
 import orbit from "../styles/themes/orbit.css?url";
 import portare from "../styles/themes/portare.css?url";
+import sleep from "../styles/themes/sleep.css?url";
 import studio from "../styles/themes/studio.css?url";
 import tredjekort from "../styles/themes/tredjekort.css?url";
 
@@ -19,6 +20,7 @@ export const themes = {
   tredjekort,
   orbit,
   exclusive,
+  sleep,
   funder,
   investor,
   portare,
@@ -33,6 +35,7 @@ export const modeThemes: readonly string[] = [
   "tredjekort",
   "orbit",
   "exclusive",
+  "sleep",
 ];
 
 /** Reads `?theme=` and `?mode=`, links the one theme stylesheet after the base CSS and sets data attributes. */

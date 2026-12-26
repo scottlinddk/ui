@@ -1,6 +1,6 @@
 # Scttlnd UI
 
-Shared design tokens and primitive components for multiple products and themes (Funder, Portare, Investor, Studio, Classic, Nuance, Caffeine, BoligData, Tredjekort, Orbit, Exclusive). Each brand and product remains independent.
+Shared design tokens and primitive components for multiple products and themes (Funder, Portare, Investor, Studio, Classic, Nuance, Caffeine, BoligData, Tredjekort, Orbit, Exclusive, Sleep). Each brand and product remains independent.
 
 ## Develop with Vite+
 
@@ -154,6 +154,21 @@ import "@scttlnd/ui/themes/exclusive.css";
 - Status and chart colours are additions chosen for AA contrast; the theme has no source values for them.
 - Gradients: `--fds-brand-gradient-champagne`, `-cobalt`, `-satin` and `-pearl` are decorative fields for heroes and cards (champagne and pearl take `--fds-brand-ink`; cobalt and satin take `--fds-brand-foreground`, and cobalt's sky-blue top stop is highlight only, so keep text in its lower two thirds). The theme also applies them: `--fds-page-background-image` (pearl in light, satin in dark) for the page, `--fds-gradient-fill` for `Meter` and `Progress` fills, and `--fds-surface-gradient` for `Metric` tiles. Paint the page with `background-image: var(--fds-page-background-image, none)` on `body` (the showcase does); the token is undefined in other themes, so the fallback keeps them flat. Stop contrast is tested in `src/product-themes.test.ts`.
 - The package loads no fonts: the stack is Helvetica Neue, Arial and system fonts. Override `--fds-font-sans` with your own grotesque. Try `?theme=exclusive&mode=dark` in the showcase.
+
+## Sleep theme
+
+Sleep carries the night-to-dawn look of a private sleep log app: deep petrol surfaces, cream ink, coral dawn actions, a muted sleep blue, 12px controls and 22px cards.
+
+```tsx
+import "@scttlnd/ui/styles.css";
+import "@scttlnd/ui/themes/sleep.css";
+```
+
+- The source app is dark only, so its look is the dark palette: **set `data-fds-mode="dark"` on the root to match the app**. Light is the default, as in the other themes, and is derived from the app's peach advice section; it is not a verified style from the app.
+- Status colours and `--fds-chart-3` to `-6` are additions chosen for AA contrast. In dark mode charts 1 and 2 are the app's sleep and dawn; light mode uses darker versions of both. `panel-raised`, `line-soft` and `muted-strong` are derived neighbours of the app's values.
+- Decorative brand fields: use `--fds-brand-foreground` / `--fds-brand-muted` on `--fds-brand-midnight`, `-night` and `-dusk`, and `--fds-brand-ink` on `--fds-brand-sleep`, `-dawn`, `-dawn-soft` and `-morning`. They are the same in both modes. Contrast is tested in `src/product-themes.test.ts`.
+- Hero and data fills, applied by the app with `background-image`: `--fds-brand-sky` is the starry sky with the rising sun (keep text out of the bottom right 160px), `--fds-brand-gradient-night` the same sky without stars or sun, and `--fds-brand-stripe-dawn` a striped fill for an estimated interval.
+- The package loads no fonts. Load Nunito Sans (`--fds-font-sans`) and Fredoka (`--fds-font-display`, opt-in for headings) yourself or the stacks fall back to system fonts. Try `?theme=sleep&mode=dark` in the showcase.
 
 ## Choosing a product theme
 

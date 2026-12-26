@@ -33,7 +33,8 @@
     "./themes/boligdata.css": "./styles/themes/boligdata.css",
     "./themes/tredjekort.css": "./styles/themes/tredjekort.css",
     "./themes/orbit.css": "./styles/themes/orbit.css",
-    "./themes/exclusive.css": "./styles/themes/exclusive.css"
+    "./themes/exclusive.css": "./styles/themes/exclusive.css",
+    "./themes/sleep.css": "./styles/themes/sleep.css"
   },
   "publishConfig": {
     "access": "public",

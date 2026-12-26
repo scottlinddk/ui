@@ -6,7 +6,7 @@ export const benefits = [
   {
     title: "One palette across every product",
     body: "Funder, Investor and Portare read the same --fds tokens, so a design change reaches all of them with a version bump instead of three rewrites.",
-    proof: "Eleven themes ship in the package.",
+    proof: "Twelve themes ship in the package.",
   },
   {
     title: "Accessibility you do not rebuild",

@@ -104,6 +104,7 @@ const modeThemes = [
   "tredjekort",
   "orbit",
   "exclusive",
+  "sleep",
 ];
 
 export function Showcase({
@@ -198,6 +199,7 @@ export function Showcase({
             <option value="tredjekort">Tredjekort</option>
             <option value="orbit">Orbit</option>
             <option value="exclusive">Exclusive</option>
+            <option value="sleep">Sleep</option>
             <option value="funder">Funder</option>
             <option value="investor">Investor</option>
             <option value="portare">Portare (proposed light)</option>
@@ -242,7 +244,7 @@ export function Showcase({
               <InstallCta copied={copyState === "Copied"} onCopy={copyCommand} />
             </div>
             <div className="hero__meta">
-              <span>11 themes</span>
+              <span>12 themes</span>
               <span aria-hidden="true">·</span>
               <span>Checked with axe in every theme</span>
               <span aria-hidden="true">·</span>
