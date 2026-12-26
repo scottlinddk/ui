@@ -31,6 +31,7 @@ const themeOptions: ReadonlyArray<[string, string]> = [
   ["tredjekort", "Tredjekort"],
   ["orbit", "Orbit"],
   ["exclusive", "Exclusive"],
+  ["sleep", "Sleep"],
   ["funder", "Funder"],
   ["investor", "Investor"],
   ["portare", "Portare (proposed light)"],

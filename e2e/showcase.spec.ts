@@ -27,6 +27,7 @@ for (const theme of [
   "tredjekort",
   "orbit",
   "exclusive",
+  "sleep",
   "funder",
   "investor",
   "portare",
@@ -62,9 +63,11 @@ for (const theme of [
                     ? "rgb(244, 240, 238)"
                     : theme === "exclusive"
                       ? "rgb(244, 244, 244)"
-                      : theme === "portare"
-                        ? "rgb(250, 251, 252)"
-                        : "rgb(8, 9, 11)",
+                      : theme === "sleep"
+                        ? "rgb(251, 241, 230)"
+                        : theme === "portare"
+                          ? "rgb(250, 251, 252)"
+                          : "rgb(8, 9, 11)",
     );
     expect(await page.locator("link[rel=stylesheet][id=fds-theme]").count()).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -461,3 +464,13 @@ for (const path of ["/", "/components.html"]) {
     }
   });
 }
+
+test("a scroll that jumps past sections still reveals them", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForSelector("[data-reveal=armed]", { state: "attached" });
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+  );
+  await expect(page.locator("[data-reveal=armed]")).toHaveCount(0);
+  await expect(page.locator("[data-word]:not([data-active])")).toHaveCount(0);
+});

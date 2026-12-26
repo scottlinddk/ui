@@ -11,6 +11,7 @@ const themes = [
   "tredjekort",
   "orbit",
   "exclusive",
+  "sleep",
   "funder",
   "investor",
   "portare",
